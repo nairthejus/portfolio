@@ -403,6 +403,42 @@ body.story-on .wrap{padding-bottom:190px}
 .skipcv{font-size:13.5px;color:var(--muted)}
 .riffname{font-family:var(--pixel);font-size:10px;letter-spacing:.08em;color:var(--amber);margin-left:8px}
 
+/* ---------- Quick look (front page) ---------- */
+html.mode-quick .hud:not(.qhud), html.mode-quick #top, html.mode-quick .storybar{display:none!important}
+html:not(.mode-quick) #quick{display:none}
+.qk-in{padding-top:clamp(20px,3vw,32px)}
+.qk-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
+.qk-top img{width:92px;height:92px;border-radius:12px;object-fit:cover;border:2px solid var(--line);display:block}
+.qk-top h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.04;margin:4px 0 6px}
+.qk-top .sub{color:var(--muted);font-size:16px}
+.qk-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.qk-now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.qk-now h2{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;margin:6px 0 8px}
+.qk-now .desc{color:var(--muted);font-size:15px}
+.qk-prods{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qk-prods a,.qk-prods span{font-family:var(--pixel);font-size:10.5px;letter-spacing:.06em;padding:5px 9px;border-radius:6px;border:1.5px solid var(--line);background:var(--ink);color:var(--text);text-decoration:none}
+.qk-prods a:hover{border-color:var(--teal);color:var(--teal)}
+.qk-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qst{background:var(--ink-2);border:2px solid var(--line);border-top:4px solid var(--amber);border-radius:12px;padding:14px}
+.qst b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.6vw,30px);color:var(--amber);line-height:1.05;font-variant-numeric:tabular-nums}
+.qst span{display:block;font-size:14px;color:var(--text);margin-top:6px;line-height:1.3}
+.qst small{display:block;font-size:12px;color:var(--dim);margin-top:4px}
+.qk-k{font-family:var(--pixel);font-size:11px;letter-spacing:.12em;color:var(--teal)}
+.qk-tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:10px}
+.qk-tl > div{border-top:4px solid var(--violet);padding:10px 10px 0;font-size:14px;color:var(--muted)}
+.qk-tl > div:nth-child(odd){border-color:var(--teal)}.qk-tl > div:last-child{border-color:var(--amber)}
+.qk-tl b{display:block;color:var(--text);font-size:15px}.qk-tl small{display:block;font-family:var(--pixel);font-size:10px;color:var(--dim);letter-spacing:.06em}
+.qk-more{margin-top:16px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;border-color:var(--amber)}
+.qk-more p{color:var(--muted);max-width:56ch;margin:0}.qk-more p b{color:var(--text)}
+.qk-more .go{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.qk-more .why{transform:none}
+@media (max-width:860px){
+  .qk-top{grid-template-columns:auto minmax(0,1fr)}.qk-acts{grid-column:1/-1;justify-content:flex-start}
+  .qk-now{grid-template-columns:minmax(0,1fr)}
+  .qk-tl{grid-template-columns:minmax(0,1fr)}.qk-tl > div{border-top:0;border-left:4px solid var(--violet);padding:6px 0 8px 12px}
+  .qk-tl > div:nth-child(odd){border-left-color:var(--teal)}.qk-tl > div:last-child{border-left-color:var(--amber)}
+}
+@media (max-width:480px){.qk-top img{width:64px;height:64px}.qk-acts .btn{flex:1 1 auto;justify-content:center}}
 /* ---------- Toasts & modals ---------- */
 .toasts{position:fixed;right:16px;top:calc(var(--hud-h,62px) + 12px);z-index:60;display:flex;flex-direction:column;gap:10px;width:min(320px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;width:100%;height:86px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--ink-2);border:2px solid var(--amber);border-left-width:5px;border-radius:12px;padding:10px 14px;box-shadow:0 10px 30px var(--shade);animation:tslide .42s cubic-bezier(.2,.9,.3,1.15)}
@@ -436,9 +472,76 @@ body.story-on .wrap{padding-bottom:190px}
 <body>
 
 
+<script>(function(){try{if(location.hash!=='#play')document.documentElement.classList.add('mode-quick');}catch(e){document.documentElement.classList.add('mode-quick');}})();</script>
+<div id="quick">
+  <header class="hud qhud">
+    <div class="hud-in">
+      <span class="logo">REMASTERED<small>THEJUS NAIR</small></span>
+      <span style="flex:1"></span>
+      <button class="hud-btn" type="button" data-play><svg class="px" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="8"/><rect x="2" y="1" width="1" height="6"/><rect x="3" y="2" width="1" height="4"/><rect x="4" y="3" width="1" height="2"/></svg><span>PLAY THE JOURNEY</span></button>
+      <a class="hud-btn qk-dl" href="cv/Thejus_Nair_Resume_2026.pdf" download="Thejus_Nair_Resume_2026.pdf" aria-label="Download the CV"><span class="lbl">CV</span> ↓</a>
+    </div>
+  </header>
+  <div class="wrap qk-in">
+    <div class="qk-top">
+      <img src="img/thejus.jpg" alt="Thejus Nair" width="92" height="92">
+      <div>
+        <span class="eyebrow">Quick look · 2-minute read</span>
+        <h1>Thejus Nair · Product Manager</h1>
+        <div class="sub">B2B and B2C products end to end · 0-to-1 launches · Bengaluru, India</div>
+      </div>
+      <div class="qk-acts">
+        <a class="btn qk-dl" href="cv/Thejus_Nair_Resume_2026.pdf" download="Thejus_Nair_Resume_2026.pdf">Download CV</a>
+        <button class="btn ghost" type="button" id="qkView">View CV</button>
+        <a class="btn ghost" href="mailto:nairthejus@gmail.com">Email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/thejus-nair/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="qk-now">
+      <div class="card">
+        <span class="qk-k">NOW · SEP 2025 – PRESENT</span>
+        <h2>PM at WattWealth (DSEG), Sweden</h2>
+        <div class="desc">I own a consumer app, a partner web platform, a field app and the website, and the integration that connects them. Every feature starts as a working prototype in Lovable and Figma, then gets scoped with engineering.</div>
+        <div class="qk-prods">
+          <a href="https://apps.apple.com/se/app/wattwealth/id6745743439?l=en-GB" target="_blank" rel="noopener">WATTWEALTH APP ↗</a>
+          <a href="https://portal.dseg.se" target="_blank" rel="noopener">SOLSWIFT WEB ↗</a>
+          <a href="https://play.google.com/store/apps/details?id=com.wattwealth.SolSwift" target="_blank" rel="noopener">SOLSWIFT FIELD APP ↗</a>
+          <span>WEBSITE + SAVINGS CALCULATOR</span>
+        </div>
+      </div>
+      <div class="qk-stats">
+        <div class="qst"><b>12×</b><span>user base growth</span><small>Sep 2025 – Dec 2026</small></div>
+        <div class="qst"><b>SEK 2.3M+</b><span>customer savings from battery optimisation</span><small>Sep 2025 – Dec 2026</small></div>
+        <div class="qst"><b>94%</b><span>of users keep the automation on</span><small>Dec 2026</small></div>
+        <div class="qst"><b>4×</b><span>partner quotes per quarter</span><small>first 90 days vs latest 90</small></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <span class="qk-k">CAREER IN ONE LINE</span>
+      <div class="qk-tl">
+        <div><small>UNTIL 2013</small><b>Biotech</b>B.E. Biotechnology</div>
+        <div><small>2014–2025</small><b>Eleven Gauge</b>Founded a studio, 4× growth</div>
+        <div><small>2021–2024</small><b>Pocket FM</b>Led a 22-person team, +180% retention</div>
+        <div><small>2025</small><b>Freecomers</b>PM intern, +75% engagement</div>
+        <div><small>2025 – NOW</small><b>WattWealth</b>Product Manager</div>
+      </div>
+    </div>
+    <div class="card qk-more">
+      <p><b>Want the full story?</b> Every product, project and release, told as a seven-world game you can play or watch in story mode.</p>
+      <div class="go">
+        <button class="btn" type="button" data-play><svg class="px" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="8"/><rect x="2" y="1" width="1" height="6"/><rect x="3" y="2" width="1" height="4"/><rect x="4" y="3" width="1" height="2"/></svg>Play the journey</button>
+        <div class="why" id="why">
+        <button class="why-btn ping" id="whyBtn" type="button" aria-expanded="false" aria-controls="whyBody"><svg class="px" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="2" height="2"/><rect x="0" y="2" width="8" height="1"/><rect x="1" y="3" width="6" height="1"/><rect x="2" y="4" width="4" height="1"/><rect x="1" y="5" width="6" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg><span>Why is my portfolio gamified?</span><span class="car" aria-hidden="true">+</span></button>
+        <p class="why-body" id="whyBody" hidden>Video games were a big part of my childhood, and some of my best friendships started with them. They're still how I wind down after a week of being switched on, so I told my story as one.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="hud">
   <div class="hud-in">
     <a class="logo" href="#top">REMASTERED<small>THEJUS NAIR</small></a>
+    <button class="hud-btn" id="hudQuick" type="button" aria-label="Back to the quick look">‹ <span class="lbl">QUICK LOOK</span></button>
     <div class="xp" aria-label="Your explorer progress">
       <span class="xp-lv">EXPLORER <b>LV <span id="hudLv">1</span></b></span>
       <div class="xp-bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="250" id="xpBar" aria-valuenow="0"><div class="xp-fill" id="xpFill"></div></div>
@@ -454,13 +557,7 @@ body.story-on .wrap{padding-bottom:190px}
   <!-- HERO -->
   <section class="hero" aria-labelledby="heroTitle">
     <span class="eyebrow">Player 1 · Ready</span>
-    <div class="title-row">
-      <h1 id="heroTitle">From the <span class="hl">mixing desk</span> to the <span class="hl2">product roadmap</span>.</h1>
-      <div class="why" id="why">
-        <button class="why-btn ping" id="whyBtn" type="button" aria-expanded="false" aria-controls="whyBody"><svg class="px" viewBox="0 0 8 8" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="2" height="2"/><rect x="0" y="2" width="8" height="1"/><rect x="1" y="3" width="6" height="1"/><rect x="2" y="4" width="4" height="1"/><rect x="1" y="5" width="6" height="1"/><rect x="1" y="6" width="2" height="1"/><rect x="5" y="6" width="2" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></svg><span>Why is my portfolio gamified?</span><span class="car" aria-hidden="true">+</span></button>
-        <p class="why-body" id="whyBody" hidden>Video games were a big part of my childhood, and some of my best friendships started with them. They're still how I wind down after a week of being switched on, so I told my story as one.</p>
-      </div>
-    </div>
+    <h1 id="heroTitle">From the <span class="hl">mixing desk</span> to the <span class="hl2">product roadmap</span>.</h1>
     <p class="lede">I'm <b>Thejus Nair</b>, a Product Manager who builds B2B and B2C products end to end, with 0-to-1 launches across growth, automation and workflow products. Before product, I spent 11 years in audio production, running content teams and my own studio.</p>
     <div class="cta-row">
       <button class="btn" id="pressStart" type="button"><span id="icoPlay"></span>Press start</button>
@@ -583,12 +680,19 @@ body.story-on .wrap{padding-bottom:190px}
     </div>
     <div class="save">
       <div class="card cvcard">
-        <div class="cvlock" id="cvLock" aria-hidden="true"><span class="ico" id="cvLockIco"></span><span id="cvLockTxt">CV · LOCKED</span></div>
+        <div class="cvlock open" id="cvLock" aria-hidden="true"><span class="ico" id="cvLockIco"></span><span id="cvLockTxt">CV · READY</span></div>
         <div>
-          <span class="eyebrow">Bonus round · CV</span>
-          <h3 id="cvHead">Play back the lead line to unlock my CV</h3>
-          <p id="cvSub">Listen to the four-note lead line, then play it back on the pads. Use the keys 1 to 4 if you prefer. Every attempt is a new line.</p>
+          <span class="eyebrow">CV · one page</span>
+          <h3 id="cvHead">My CV, ready when you are</h3>
+          <p id="cvSub">View it here, download the PDF, or open it in a new tab.</p>
+          <div class="acts" id="cvActs">
+            <button class="btn" id="cvView" type="button">View CV</button>
+            <button class="btn teal" id="cvDl" type="button" hidden>Download PDF</button>
+            <a class="btn teal" id="cvDlNative" href="cv/Thejus_Nair_Resume_2026.pdf" download="Thejus_Nair_Resume_2026.pdf" hidden>Download PDF</a>
+            <a class="btn ghost" id="cvOpen" href="cv/Thejus_Nair_Resume_2026.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
           <div class="riffgame" id="riffGame">
+            <p class="skipcv" style="margin:18px 0 0"><b style="color:var(--amber);font-family:var(--pixel);font-size:11px;letter-spacing:.1em">BONUS ROUND</b> Got a good ear? Listen to the four-note lead line, then play it back on the pads (or keys 1 to 4).</p>
             <div class="pads" id="pads" role="group" aria-label="Lead line pads">
               <button class="pad" type="button" data-p="0" aria-label="Pad 1">1</button>
               <button class="pad" type="button" data-p="1" aria-label="Pad 2">2</button>
@@ -599,13 +703,6 @@ body.story-on .wrap{padding-bottom:190px}
               <button class="btn" id="riffStart" type="button">Play the lead line</button>
               <span class="gamestat" id="gameStat" aria-live="polite">Press play, then repeat what you hear.</span>
             </div>
-            <p class="skipcv">Can't play right now? <a href="#save" id="skipCv">Email me</a> and I'll send the CV.</p>
-          </div>
-          <div class="acts" id="cvActs" hidden>
-            <button class="btn" id="cvView" type="button">View CV</button>
-            <button class="btn teal" id="cvDl" type="button" hidden>Download PDF</button>
-            <a class="btn teal" id="cvDlNative" href="cv/Thejus_Nair_Resume_2026.pdf" download="Thejus_Nair_Resume_2026.pdf" hidden>Download PDF</a>
-            <a class="btn ghost" id="cvOpen" href="cv/Thejus_Nair_Resume_2026.pdf" target="_blank" rel="noopener">Open PDF</a>
           </div>
           <p class="cvmsg" id="cvMsg" hidden></p>
         </div>
@@ -866,7 +963,7 @@ const ACH = [
  {id:'patch', n:'Release Reader', d:'Open the release log on WattWealth (World 7).', i:'doc'},
  {id:'beat', n:'Drop the Beat', d:'Play the riff, or type "mix".', i:'music'},
  {id:'speed', n:'Speedrunner', d:'Finish story mode.', i:'play'},
- {id:'cv', n:'Saved Game', d:'Unlock the CV by playing back the lead line.', i:'doc'},
+ {id:'cv', n:'Saved Game', d:'Grab the CV, or clear the lead-line bonus round.', i:'doc'},
  {id:'party', n:'Party Invite', d:'Copy a contact detail.', i:'check'}
 ];
 
@@ -927,7 +1024,7 @@ function pumpToast(){
   setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),320); }, 3800);
   setTimeout(pumpToast, 450);
 }
-(function(){ const hud = document.querySelector('.hud'); if(!hud) return;
+(function(){ const hud = document.querySelector('.hud:not(.qhud)'); if(!hud) return;
   const setH = ()=>document.documentElement.style.setProperty('--hud-h', hud.getBoundingClientRect().height+'px');
   setH(); if(window.ResizeObserver) new ResizeObserver(setH).observe(hud); else addEventListener('resize', setH); })();
 
@@ -1139,7 +1236,7 @@ const MAP_BEAT = 2600;
 let glideRaf = null;
 function glideTo(el, dur){
   if(!el) return;
-  const hud = document.querySelector('.hud'); const off = (hud ? hud.getBoundingClientRect().height : 0) + 14;
+  const hud = document.querySelector('.hud:not(.qhud)'); const off = (hud ? hud.getBoundingClientRect().height : 0) + 14;
   const target = Math.max(0, el.getBoundingClientRect().top + window.scrollY - off);
   if(reduce){ window.scrollTo(0, target); return; }
   cancelAnimationFrame(glideRaf);
@@ -1159,7 +1256,7 @@ function glideToY(target, dur){
 }
 /* Story mode: keep the caption and the whole map visible between the header and the story bar. */
 function frameMap(i){
-  const hud = document.querySelector('.hud'), hudH = hud ? hud.getBoundingClientRect().height : 0;
+  const hud = document.querySelector('.hud:not(.qhud)'), hudH = hud ? hud.getBoundingClientRect().height : 0;
   const bar = $('#storyBar'), barH = bar && !bar.hidden ? bar.getBoundingClientRect().height + 24 : 0;
   const cap = $('#storyCap'), svg = $('#mapSvg');
   const top = hudH + 10, avail = innerHeight - top - barH - 10;
@@ -1387,6 +1484,19 @@ $('#cvView').addEventListener('click',e=>openCV(e.currentTarget));
 $('#cvDl').addEventListener('click',downloadCV);
 $('#cvOpen').addEventListener('click',()=>award('cv'));
 initDownloads(0);
+/* ---------- Quick look <-> game ---------- */
+function setMode(m, push){
+  const q = m === 'quick';
+  document.documentElement.classList.toggle('mode-quick', q);
+  if(push){ try{ history.pushState({mode:m}, '', q ? location.pathname + location.search : '#play'); }catch(e){} }
+  window.scrollTo(0, 0);
+  if(!q) setTimeout(()=>window.dispatchEvent(new Event('resize')), 50);
+}
+document.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{ sfx.select(); setMode('game', true); }));
+const qkBack = $('#hudQuick'); if(qkBack) qkBack.addEventListener('click',()=>{ sfx.blip(); setMode('quick', true); });
+window.addEventListener('popstate',()=>{ setMode(location.hash === '#play' ? 'game' : 'quick', false); });
+document.querySelectorAll('.qk-dl').forEach(a=>a.addEventListener('click',e=>{ if(dl){ e.preventDefault(); downloadCV(); } else award('cv'); }));
+$('#qkView').addEventListener('click',e=>openCV(e.currentTarget));
 
 const PAD_NOTES = [220, 261.63, 293.66, 329.63];
 const game = {seq:[], pos:0, busy:false, fails:0};
@@ -1424,16 +1534,14 @@ function padHit(i){
 }
 function unlockCV(silent){
   S.cvUnlocked = true; save();
-  $('#riffGame').hidden = true; $('#cvActs').hidden = false;
-  $('#cvHead').textContent = 'CV unlocked';
-  $('#cvSub').textContent = 'Nice ear. View it here, download the PDF, or open it in a new tab.';
-  $('#cvLock').classList.add('open'); $('#cvLockIco').innerHTML = icon('check'); $('#cvLockTxt').textContent = 'CV · UNLOCKED';
+  $('#riffGame').hidden = true;
+  $('#cvSub').textContent = 'Nice ear, bonus round cleared. View the CV here, download the PDF, or open it in a new tab.';
   if(!silent){ [523,659,784,1046].forEach((f,k)=>tone(f,k*.09,.22,'square',.05)); award('cv'); }
 }
-$('#cvLockIco').innerHTML = icon('lock');
+$('#cvLockIco').innerHTML = icon('check');
 document.querySelectorAll('#pads .pad').forEach(p=>p.addEventListener('click',()=>padHit(+p.dataset.p)));
 $('#riffStart').addEventListener('click',()=>{ if(game.busy) return; if(game.seq.length && game.pos===0) playSeq(); else startGame(); });
-$('#skipCv').addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); const m=document.querySelector('.contact-col .ct'); if(m){ m.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); m.style.borderColor='var(--amber)'; setTimeout(()=>m.style.borderColor='',1600); } });
+if($('#skipCv')) $('#skipCv').addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); const m=document.querySelector('.contact-col .ct'); if(m){ m.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); m.style.borderColor='var(--amber)'; setTimeout(()=>m.style.borderColor='',1600); } });
 document.addEventListener('keydown',e=>{
   if($('#riffGame').hidden || !['1','2','3','4'].includes(e.key)) return;
   const r = $('#riffGame').getBoundingClientRect(); if(r.bottom<0 || r.top>innerHeight) return;
