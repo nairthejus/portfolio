@@ -139,36 +139,44 @@ section,#console{scroll-margin-top:84px}
 .sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.05;margin-top:4px}
 .sec-head p{color:var(--muted);max-width:60ch;margin-top:6px}
 
-/* ---------- Map ---------- */
+/* ---------- Map: a straight road ---------- */
 .map{position:relative;border:2px solid var(--line);border-radius:var(--r);background:
-  radial-gradient(600px 300px at 50% 120%,var(--glow-a),transparent 70%),var(--ink-2);overflow:hidden}
-.map svg{display:block;width:100%;height:auto}
-.map .world-lbl{font-family:var(--pixel);font-size:12px;letter-spacing:.14em;fill:var(--dim)}
-.map .world-lbl .wk{fill:var(--amber)}
-.map .world-div{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 7}
-.cable-base{fill:none;stroke:var(--ink);stroke-width:16;stroke-linecap:round}
-.cable-core{fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round}
-.cable-sig{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1.5 17;animation:sig 1.4s linear infinite}
-@keyframes sig{to{stroke-dashoffset:-37}}
-.node{cursor:pointer;outline:none}
-.node .ring{fill:var(--ink-2);stroke:var(--c);stroke-width:3.5;transition:transform .2s}
-.node .cap{fill:var(--ink-3)}
-.node .code{font-family:var(--pixel);font-size:13px;fill:var(--text);text-anchor:middle;dominant-baseline:central;letter-spacing:.04em}
-.node .title{font-family:var(--display);font-size:15px;fill:var(--text)}
-.node .years{font-family:var(--pixel);font-size:10.5px;fill:var(--muted);letter-spacing:.06em}
-.node .halo{fill:none;stroke:var(--c);stroke-width:2;opacity:0}
-.node:hover .ring,.node:focus-visible .ring{fill:var(--ink-3)}
-.node:focus-visible .halo{opacity:.9;stroke-dasharray:4 4}
-.node.sel .halo{opacity:1;animation:halo 1.6s ease-out infinite}
-@keyframes halo{0%{opacity:.9;stroke-width:2}100%{opacity:0;stroke-width:14}}
-.node .done{fill:var(--teal);opacity:0;transition:opacity .3s}
+  radial-gradient(600px 300px at 50% 120%,var(--glow-a),transparent 70%),var(--ink-2);overflow:hidden;padding:16px 16px 18px}
+.rd-bands{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rd-band{border-radius:10px;padding:8px 6px;text-align:center;font-family:var(--pixel);font-size:10.5px;letter-spacing:.12em;color:var(--cc);background:color-mix(in srgb,var(--cc) 9%,transparent)}
+.rd-band small{display:block;color:var(--dim);font-size:9.5px;margin-top:2px;letter-spacing:.08em}
+.rd-track{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.rd-track::before{content:"";position:absolute;left:6%;right:3%;top:58px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--amber) 0 10px,transparent 10px 20px),var(--ink-3)}
+@media (prefers-reduced-motion:no-preference){.rd-track::before{animation:rdflow 1.6s linear infinite}@keyframes rdflow{to{background-position:20px 0,0 0}}}
+.rd-track::after{content:"";position:absolute;right:0;top:50px;border:12px solid transparent;border-left:16px solid var(--amber)}
+.node{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:3px;padding:26px 4px 8px;border-radius:12px;cursor:pointer;outline:none;transition:background .15s}
+.node .ring{width:64px;height:64px;border-radius:50%;background:var(--ink);border:4px solid var(--c);display:grid;place-items:center;font-family:var(--pixel);font-size:13px;color:var(--text);position:relative;z-index:1;transition:transform .15s}
+.node:hover{background:var(--ink-3)}.node:hover .ring{transform:scale(1.06)}
+.node:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.node .done{position:absolute;top:20px;left:calc(50% + 18px);width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--ink);font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2;opacity:0;transition:opacity .3s}
 .node.visited .done{opacity:1}
-.node .boss-tag{font-family:var(--pixel);font-size:10px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
-.token{pointer-events:none}
-.token .glow{fill:var(--amber);opacity:.22;animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.08}}
-.token-bob{animation:tbob 1.2s ease-in-out infinite}
-@keyframes tbob{50%{transform:translateY(-3px)}}
+.node b{font-size:15px;line-height:1.2;margin-top:6px;color:var(--text)}
+.node small{font-family:var(--pixel);font-size:9.5px;color:var(--dim);letter-spacing:.05em}
+.node .d{font-size:12.5px;color:var(--muted);line-height:1.3}
+.node .rtag{position:absolute;top:2px;font-family:var(--pixel);font-size:9.5px;letter-spacing:.08em;padding:2px 7px;border-radius:4px;color:var(--ink)}
+.node .rtag.start{background:var(--teal)}.node .rtag.now{background:var(--rose)}
+.node .reading{display:none;font-family:var(--pixel);font-size:9.5px;letter-spacing:.08em;color:var(--amber);margin-top:4px}
+.node.sel{background:color-mix(in srgb,var(--amber) 9%,transparent);box-shadow:inset 0 0 0 2px var(--amber)}
+.node.sel .ring{box-shadow:0 0 0 7px color-mix(in srgb,var(--amber) 25%,transparent)}
+.node.sel .reading{display:block}
+.rd-v{position:relative}
+.rd-v::before{content:"";position:absolute;left:33px;top:24px;bottom:24px;width:7px;border-radius:4px;background:repeating-linear-gradient(180deg,var(--amber) 0 9px,transparent 9px 18px),var(--ink-3)}
+.rd-v .rd-ch{font-family:var(--pixel);font-size:10px;letter-spacing:.12em;margin:12px 0 4px 84px;color:var(--cc)}
+.rd-v .rd-ch:first-child{margin-top:0}
+.rd-v .node{grid-template-columns:72px minmax(0,1fr);justify-items:start;text-align:left;column-gap:10px;row-gap:1px;padding:6px 8px 6px 2px;align-items:center}
+.rd-v .node .ring{grid-row:span 4;width:62px;height:62px}
+.rd-v .node b{margin-top:0}
+.rd-v .node .rtag{position:static;grid-column:2;justify-self:start;margin-bottom:2px}
+.rd-v .node .done{top:4px;left:50px}
+.rd-v .node .reading{grid-column:2}
+.rd-v .node > *:not(.ring){grid-column:2}
+.qk-road .node{padding-top:24px}
+.qk-road .rd-track::before{top:56px}.qk-road .rd-track::after{top:48px}
 .level-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lvl-chip{font-family:var(--pixel);font-size:11px;letter-spacing:.06em;padding:7px 10px;border-radius:7px;border:2px solid var(--line);background:var(--ink-2);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .lvl-chip[aria-current="true"]{border-color:var(--amber);color:var(--amber)}
@@ -517,14 +525,8 @@ html:not(.mode-quick) #quick{display:none}
       </div>
     </div>
     <div class="card" style="margin-top:16px">
-      <span class="qk-k">CAREER IN ONE LINE</span>
-      <div class="qk-tl">
-        <div><small>UNTIL 2013</small><b>Biotech</b>B.E. Biotechnology</div>
-        <div><small>2014–2025</small><b>Eleven Gauge</b>Founded a studio, 4× growth</div>
-        <div><small>2021–2024</small><b>Pocket FM</b>Led a 22-person team, +180% retention</div>
-        <div><small>2025</small><b>Freecomers</b>PM intern, +75% engagement</div>
-        <div><small>2025 – NOW</small><b>WattWealth</b>Product Manager</div>
-      </div>
+      <div style="display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;align-items:baseline"><span class="qk-k">MY CAREER PATH · 7 WORLDS</span><span style="font-size:13px;color:var(--muted)">Click a world to open its full story ▸</span></div>
+      <div class="qk-road" id="qkRoad" style="margin-top:12px"></div>
     </div>
     <div class="card qk-more">
       <p><b>Want the full story?</b> Every product, project and release, told as a seven-world game you can play or watch in story mode.</p>
@@ -615,13 +617,11 @@ html:not(.mode-quick) #quick{display:none}
       <div>
         <span class="eyebrow">World map</span>
         <h2 id="mapTitle">Every level led here</h2>
-        <p>My career in seven worlds, each one feeding the next.</p>
+        <p>My career in seven worlds, from a biotech lab to today. Follow the road and click any world to read its story below.</p>
       </div>
     </div>
     <div class="story-cap" id="storyCap" aria-live="polite"></div>
-    <div class="map" id="mapBox"><svg id="mapSvg" role="group" aria-label="Career world map"></svg></div>
-    <div class="worlds" id="worlds" role="group" aria-label="Chapters and worlds"></div>
-    <p class="worlds-note">Each <b>world</b> is one step of my career. The captions on the map group them into four <b>chapters</b>.</p>
+    <div class="map" id="mapBox"><div id="mapSvg" role="group" aria-label="Career world map"></div></div>
     <div id="console" aria-live="polite"></div>
   </section>
 
@@ -794,7 +794,7 @@ function spriteSVG(px){
 }
 
 /* ---------- Content ---------- */
-const COLORS = ['var(--teal)','var(--violet)','var(--amber)','var(--rose)','var(--teal)','var(--violet)','var(--amber)'];
+const COLORS = ['var(--teal)','var(--teal)','var(--amber)','var(--amber)','var(--violet)','var(--violet)','var(--rose)'];
 const WORLDS = {1:'Origins',2:'The audio years',3:'The switch',4:'Product'};
 const WORLD_YEARS = {1:'Until 2014',2:'2014–2025',3:'2025',4:'2025–now'};
 
@@ -1058,96 +1058,45 @@ function renderScores(){
   $('#scoreBody').innerHTML = SCORES.map((r,i)=>`<tr><td class="rk">${String(i+1).padStart(2,'0')}</td><td class="sc">${esc(r.s)}</td><td>${esc(r.f)}</td><td class="lv">${LEVELS[r.l].code}</td></tr>`).join('');
 }
 
-/* ---------- Map ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-let mapMode = null, segLens = [], nodeLen = [], fullPath = null, tokenEl = null, curLen = 0, cur = 6, tokAnim = null;
-function smooth(pts){
-  const segs = [];
-  for(let i=0;i<pts.length-1;i++){
-    const p0=pts[i-1]||pts[i], p1=pts[i], p2=pts[i+1], p3=pts[i+2]||p2;
-    segs.push({p1, c1:[p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6], c2:[p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6], p2});
+/* ---------- Map: a straight road ---------- */
+let mapMode = null, cur = 6;
+const SUM = {origin:'Degree + Biocon internship', band:'Recorded our music, trained in audio', studio:'Founded a studio, 4× growth (alongside Pocket FM)',
+  pocketfm:'Led a 22-person team, +180% retention', bootcamp:'4 practice products in 3 domains', freecomers:'PM intern, +75% engagement', boss:'Product Manager, 12× users'};
+function roadHTML(vertical){
+  const node = (L,i)=>`<div class="node${L.boss?' boss':''}" data-i="${i}" role="button" tabindex="0" style="--c:${COLORS[i]}" aria-label="World ${i+1}: ${esc(L.title)}, ${esc(L.years)}">`
+    + (i===0?'<span class="rtag start">START</span>':'') + (L.boss?'<span class="rtag now">NOW</span>':'')
+    + `<span class="ring">${L.code}</span><span class="done" aria-hidden="true">✓</span><b>${esc(L.short)}</b><small>${esc(L.years.toUpperCase())}</small><span class="d">${esc(SUM[L.id]||'')}</span><span class="reading">▼ READING</span></div>`;
+  const chColor = w => COLORS[LEVELS.findIndex(L=>L.world===w)];
+  if(vertical){
+    let h = '<div class="rd-v">', w0 = 0;
+    LEVELS.forEach((L,i)=>{ if(L.world!==w0){ w0 = L.world; h += `<div class="rd-ch" style="--cc:${chColor(w0)}">${esc(WORLDS[w0].toUpperCase())} · ${esc(WORLD_YEARS[w0].toUpperCase())}</div>`; } h += node(L,i); });
+    return h + '</div>';
   }
-  return segs;
+  const bands = [1,2,3,4].map(w=>{ const n = LEVELS.filter(L=>L.world===w).length; return `<div class="rd-band" style="grid-column:span ${n};--cc:${chColor(w)}">${esc(WORLDS[w].toUpperCase())}<small>${esc(WORLD_YEARS[w].toUpperCase())}</small></div>`; }).join('');
+  return `<div class="rd-bands">${bands}</div><div class="rd-track">${LEVELS.map(node).join('')}</div>`;
 }
-function buildMap(){
-  const box = $('#mapBox'), svg = $('#mapSvg');
-  const horiz = box.clientWidth >= 720;
-  const mode = horiz ? 'h' : 'v';
-  if(mode===mapMode && fullPath) return;
-  mapMode = mode;
-  let W, H, pts;
-  if(horiz){
-    W = 1000; H = 450;
-    pts = [[90,318],[220,196],[362,300],[492,168],[632,292],[762,168],[905,282]];
-  } else {
-    W = 360; H = 70 + LEVELS.length*118;
-    pts = LEVELS.map((_,i)=>[i%2? 128 : 70, 66 + i*118]);
-  }
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const segs = smooth(pts);
-  const d = `M${pts[0][0]},${pts[0][1]} ` + segs.map(s=>`C${s.c1[0].toFixed(1)},${s.c1[1].toFixed(1)} ${s.c2[0].toFixed(1)},${s.c2[1].toFixed(1)} ${s.p2[0]},${s.p2[1]}`).join(' ');
-  let html = '';
-  if(horiz){
-    const worldX = {1:[0,1],2:[2,3],3:[4,5],4:[6,6]};
-    Object.keys(worldX).forEach(w=>{ const [a,b]=worldX[w]; const x=(pts[a][0]+pts[b][0])/2; html += `<text class="world-lbl" x="${x}" y="44" text-anchor="middle"><tspan class="wk" x="${x}">${WORLDS[w].toUpperCase()}</tspan><tspan x="${x}" dy="18">${WORLD_YEARS[w].toUpperCase()}</tspan></text>`; });
-    [[1,2],[3,4],[5,6]].forEach(([a,b])=>{ const x=(pts[a][0]+pts[b][0])/2; html += `<line class="world-div" x1="${x}" y1="24" x2="${x}" y2="${H-20}"/>`; });
-  }
-  html += `<path class="cable-base" d="${d}"/><path class="cable-core" d="${d}"/><path class="cable-sig" d="${d}" id="fullPath"/>`;
-  html += `<g id="measure" opacity="0">${segs.map(s=>`<path d="M${s.p1[0]},${s.p1[1]} C${s.c1[0]},${s.c1[1]} ${s.c2[0]},${s.c2[1]} ${s.p2[0]},${s.p2[1]}" fill="none" stroke="none"/>`).join('')}</g>`;
-  LEVELS.forEach((L,i)=>{
-    const [x,y] = pts[i]; const r = L.boss ? 34 : 26;
-    const lx = horiz ? x : 188, ly = horiz ? y + r + 30 : y - 4;
-    const anchor = horiz ? 'middle' : 'start';
-    html += `<g class="node${L.boss?' boss':''}" data-i="${i}" role="button" tabindex="0" style="--c:${COLORS[i]}" aria-label="World ${i+1}: ${esc(L.title)}, ${esc(L.years)}">
-      <circle class="halo" cx="${x}" cy="${y}" r="${r+6}"/>
-      <circle class="ring" cx="${x}" cy="${y}" r="${r}"/>
-      <circle class="cap" cx="${x}" cy="${y}" r="${r-8}"/>
-      <text class="code" x="${x}" y="${y}">${L.code}</text>
-      ${L.boss?`<rect x="${x-26}" y="${y-r-14}" width="52" height="16" rx="3" fill="${COLORS[i]}"/><text class="boss-tag" x="${x}" y="${y-r-6}">BOSS</text>`:''}
-      <circle class="done" cx="${x+r*.72}" cy="${y+r*.72}" r="7"/>
-      <text class="title" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(L.short)}</text>
-      <text class="years" x="${lx}" y="${ly+18}" text-anchor="${anchor}">${esc(L.years.toUpperCase())}</text>
-    </g>`;
+function buildRoad(box, key, onPick){
+  if(!box || !box.clientWidth) return;
+  const mode = box.clientWidth >= 760 ? 'h' : 'v';
+  if(box.dataset.mode === mode) return;
+  box.dataset.mode = mode; box.innerHTML = roadHTML(mode==='v');
+  if(key==='map') mapMode = mode;
+  box.querySelectorAll('.node').forEach(n=>{
+    n.addEventListener('click',()=>onPick(+n.dataset.i));
+    n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onPick(+n.dataset.i); } });
   });
-  html += `<g class="token" id="token"><g class="token-bob"><clipPath id="tokClip"><circle cx="0" cy="-19" r="17"/></clipPath><ellipse class="glow" cx="0" cy="-19" rx="27" ry="27"/><circle cx="0" cy="-19" r="20" fill="var(--amber)"/><image href="img/thejus.jpg" x="-17" y="-36" width="34" height="34" clip-path="url(#tokClip)" preserveAspectRatio="xMidYMid slice"/></g></g>`;
-  svg.innerHTML = html;
-  fullPath = $('#fullPath'); tokenEl = $('#token');
-  segLens = [...svg.querySelectorAll('#measure path')].map(p=>p.getTotalLength());
-  nodeLen = [0]; segLens.forEach((l,i)=>nodeLen.push(nodeLen[i]+l));
-  svg.querySelectorAll('.node').forEach(n=>{
-    n.addEventListener('click',()=>selectLevel(+n.dataset.i,{user:true}));
-    n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectLevel(+n.dataset.i,{user:true}); } });
-  });
-  curLen = nodeLen[cur]; placeToken(curLen);
   markNodes();
 }
-function placeToken(len){
-  if(!fullPath) return;
-  const total = nodeLen[nodeLen.length-1];
-  const p = fullPath.getPointAtLength(Math.max(0,Math.min(total,len)));
-  const bossLen = nodeLen[LEVELS.length-1];
-  const lift = 36 + 40*Math.max(0, 1 - Math.abs(len-bossLen)/60);
-  tokenEl.setAttribute('transform',`translate(${p.x.toFixed(1)},${(p.y-lift).toFixed(1)})`);
-}
-function moveToken(to){
-  if(tokAnim) cancelAnimationFrame(tokAnim);
-  const from = curLen, target = nodeLen[to];
-  if(reduce || !fullPath){ curLen = target; placeToken(curLen); return; }
-  const dur = Math.max(450, Math.min(1500, Math.abs(target-from)*1.4));
-  const t0 = performance.now();
-  const step = now=>{
-    const p = Math.min(1,(now-t0)/dur), e = p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
-    curLen = from + (target-from)*e; placeToken(curLen);
-    if(p<1) tokAnim = requestAnimationFrame(step);
-  };
-  tokAnim = requestAnimationFrame(step);
-}
+function buildMap(){ buildRoad($('#mapSvg'), 'map', i=>selectLevel(i,{user:true, scroll:true})); }
+function buildQuickRoad(){ buildRoad($('#qkRoad'), 'qk', i=>{ sfx.select(); setMode('game', true); setTimeout(()=>{ buildMap(); selectLevel(i,{user:true}); requestAnimationFrame(()=>glideTo($('#console'), 700)); }, 60); }); }
+function moveToken(){}
 function markNodes(){
-  document.querySelectorAll('#mapSvg .node').forEach(n=>{
+  document.querySelectorAll('#mapSvg .node, #qkRoad .node').forEach(n=>{
     const i = +n.dataset.i;
     n.classList.toggle('sel', i===cur);
     n.classList.toggle('visited', S.visited.includes(i));
     n.setAttribute('aria-pressed', i===cur ? 'true':'false');
+    if(n.closest('#qkRoad')){ n.classList.remove('sel','visited'); n.removeAttribute('aria-pressed'); }
   });
   document.querySelectorAll('#worlds .lvl-chip').forEach(c=>c.setAttribute('aria-current', +c.dataset.i===cur ? 'true':'false'));
 }
@@ -1258,14 +1207,11 @@ function glideToY(target, dur){
 function frameMap(i){
   const hud = document.querySelector('.hud:not(.qhud)'), hudH = hud ? hud.getBoundingClientRect().height : 0;
   const bar = $('#storyBar'), barH = bar && !bar.hidden ? bar.getBoundingClientRect().height + 24 : 0;
-  const cap = $('#storyCap'), svg = $('#mapSvg');
+  const cap = $('#storyCap');
   const top = hudH + 10, avail = innerHeight - top - barH - 10;
   if(mapMode === 'h'){
-    const chrome = cap.getBoundingClientRect().height + 12 + 8;
-    svg.style.maxHeight = Math.max(220, avail - chrome) + 'px';
     glideToY(cap.getBoundingClientRect().top + scrollY - top, 700);
   } else {
-    svg.style.maxHeight = '';
     if(i === 0){ glideToY(cap.getBoundingClientRect().top + scrollY - top, 700); return; }
     const n = document.querySelector(`.node[data-i="${i}"] .ring`); if(!n) return;
     const r = n.getBoundingClientRect();
@@ -1337,7 +1283,7 @@ function togglePause(){
   if(story.paused){ story.paused = false; const r=$('#console').getBoundingClientRect(); if(r.top>innerHeight*.6 || r.bottom<0) glideTo($('#console'),900); runStep(false); }
   else { story.paused = true; clearTimeout(story.timer); cancelAnimationFrame(story.raf); story.left = Math.max(0, story.left - (performance.now()-story.t0)); setStoryButtons(); }
 }
-function stopStory(){ readyCaption(); $('#mapSvg').style.maxHeight = ''; $('#sbTip').hidden = true; clearTimeout(story.tipT); story.on=false; story.paused=false; clearTimeout(story.timer); clearTimeout(story.scrollT); cancelAnimationFrame(story.raf); $('#sbFill').style.width='0'; setStoryButtons(); }
+function stopStory(){ readyCaption(); $('#sbTip').hidden = true; clearTimeout(story.tipT); story.on=false; story.paused=false; clearTimeout(story.timer); clearTimeout(story.scrollT); cancelAnimationFrame(story.raf); $('#sbFill').style.width='0'; setStoryButtons(); }
 function toggleStory(){ award('start'); story.on ? stopStory() : startStory(); }
 $('#sbPrev').addEventListener('click',prevStep);
 $('#sbNext').addEventListener('click',nextStep);
@@ -1622,8 +1568,8 @@ document.addEventListener('keydown',e=>{
 function focusNode(){ const n = document.querySelector(`#mapSvg .node[data-i="${cur}"]`); if(n) n.focus(); }
 
 renderScores();
-renderLevelBar();
 buildMap();
+buildQuickRoad();
 renderLevel(cur,false);
 markNodes();
 renderInventory();
@@ -1632,6 +1578,7 @@ renderQuestLog();
 startWave();
 let rt;
 if(window.ResizeObserver) new ResizeObserver(()=>{ clearTimeout(rt); rt = setTimeout(buildMap,120); }).observe($('#mapBox'));
+let rq; if(window.ResizeObserver) new ResizeObserver(()=>{ clearTimeout(rq); rq = setTimeout(buildQuickRoad,120); }).observe($('#qkRoad'));
 })();
 </script>
 
